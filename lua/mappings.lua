@@ -1,10 +1,23 @@
 require("nvchad.mappings")
 
--- Clear unwanted nvchad mappings
-local nomap = vim.keymap.del
-nomap("n", "<Leader>x")
-
 local map = vim.keymap.set
+local nomap = vim.keymap.del
+
+-- Remove/rebind some mappings
+------------------
+-- NvChad
+nomap("n", "<Leader>x")
+------------------
+
+-- Clear cursors with <esc>, keep LazyVim <C-l> binding
+map(
+	"n",
+	"<Esc>",
+	"<Cmd>nohlsearch<Bar>diffupdate"
+		.. '<Bar>call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)'
+		.. "<Bar>normal! <C-L><CR>",
+	{ desc = "Redraw / Clear Search / Clear Multicursors" }
+)
 
 -- General
 map("n", ";", ":", { nowait = true, desc = "Command mode" })
