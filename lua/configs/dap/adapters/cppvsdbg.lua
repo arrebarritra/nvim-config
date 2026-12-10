@@ -44,13 +44,6 @@ M.adapter = {
 	args = {
 		"--interpreter=vscode",
 	},
-	options = {
-		externalTerminal = true,
-		-- logging = {
-		--   moduleLoad = false,
-		--   trace = true
-		-- }
-	},
 	runInTerminal = true,
 	reverse_request_handlers = {
 		handshake = RunHandshake,
@@ -95,12 +88,9 @@ M.config = {
 			return a
 		end,
 		cwd = vim.fn.getcwd(),
-		clientID = "vscode",
-		clientName = "Visual Studio Code",
 		externalTerminal = true,
 		columnsStartAt1 = true,
 		linesStartAt1 = true,
-		locale = "en",
 		pathFormat = "path",
 		externalConsole = true,
 	},
