@@ -36,12 +36,17 @@ map("n", "<Leader>dk", "<cmd>lua require'dap'.step_out()<CR>", { desc = "Debugge
 map("n", "<Leader>dJ", "<cmd>lua require'dap'.down()<CR>", { desc = "Debugger down" })
 map("n", "<Leader>dK", "<cmd>lua require'dap'.up()<CR>", { desc = "Debugger up" })
 map("n", "<Leader>d<space>", "<cmd>lua require'dap'.continue()<CR>", { desc = "Debugger continue" })
-map("n", "<Leader>db", "<cmd>lua require'dap'.toggle_breakpoint()<CR>", { desc = "Debugger toggle breakpoint" })
+map(
+	"n",
+	"<Leader>db",
+	"<cmd>lua require('persistent-breakpoints.api').toggle_breakpoint()<CR>",
+	{ desc = "Debugger toggle breakpoint" }
+)
 map("n", "<Leader>dc", "<cmd>lua require'dap'.run_to_cursor()<CR>", { desc = "Debugger run to cursor" })
 map(
 	"n",
 	"<Leader>dd",
-	"<cmd>lua require'dap'.set_breakpoint(vim.fn.input('Breakpoint condition: '))<CR>",
+	"<cmd>lua require('persistent-breakpoints.api').set_conditional_breakpoint()<CR>",
 	{ desc = "Debugger set conditional breakpoint" }
 )
 map("n", "<Leader>de", "<cmd>lua require'dap'.terminate()<CR>", { desc = "Debugger reset" })

@@ -15,12 +15,6 @@ return {
 	},
 
 	{
-		"jay-babu/mason-nvim-dap.nvim",
-		opts = overrides.masonnvimdap,
-		lazy = false,
-	},
-
-	{
 		"nvim-treesitter/nvim-treesitter",
 		dependencies = { "neovim-treesitter/treesitter-parser-registry" },
 		lazy = false,
@@ -94,6 +88,15 @@ return {
 	},
 
 	{
+		"Weissle/persistent-breakpoints.nvim",
+		opts = {
+			load_breakpoints_event = "BufReadPost",
+		},
+		dependencies = { "mfussenegger/nvim-dap" },
+		lazy = false,
+	},
+
+	{
 		"rcarriga/nvim-dap-ui",
 		config = function()
 			require("dapui").setup()
@@ -111,6 +114,13 @@ return {
 
 	{
 		"mfussenegger/nvim-dap-python",
+	},
+
+	{
+		"jay-babu/mason-nvim-dap.nvim",
+		opts = overrides.masonnvimdap,
+		lazy = false,
+		dependencies = { "mfussenegger/nvim-dap", "williamboman/mason.nvim" },
 	},
 
 	-- better bdelete, close buffers without closing windows
