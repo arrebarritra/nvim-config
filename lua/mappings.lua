@@ -106,3 +106,8 @@ vim.api.nvim_set_keymap("n", "<Leader>nf", ":lua require('neogen').generate()<CR
 map("n", "<leader>gr", "<cmd>AutoSession search<CR>", { desc = "Session search" })
 map("n", "<leader>gs", "<cmd>AutoSession save<CR>", { desc = "Save session" })
 map("n", "<leader>ga", "<cmd>AutoSession toggle<CR>", { desc = "Toggle autosave" })
+
+-- Overseer + CMake
+map("n", "<leader>co", "<cmd>OverseerToggle<CR>", { desc = "Toggle CMake Executor" })
+map("n", "<leader>cp", "<cmd>CMakeSelectConfigurePreset<CR>", { desc = "CMake Configure Preset" })
+map("n", "<leader>cb", "<cmd>CMakeQuickBuild<CR>", { desc = "Build Program" })

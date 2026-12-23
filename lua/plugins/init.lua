@@ -147,6 +147,50 @@ return {
 		"Civitasv/cmake-tools.nvim",
 		dependencies = { "nvim-lua/plenary.nvim", "stevearc/overseer.nvim", "akinsho/toggleterm.nvim" },
 		lazy = false,
+		opts = {
+			cmake_notifications = {
+				runner = { enabled = false },
+				executor = { enabled = false }, -- Stops raw stdout spam during builds
+			},
+			cmake_compile_commands_options = {
+				action = "lsp", -- available options: soft_link, copy, lsp, none
+			},
+			cmake_executor = { -- executor to use
+				name = "overseer", -- name of the executor
+				opts = {
+					new_task_opts = {
+						strategy = "jobstart",
+					},
+					on_new_task = function(task)
+						local env = vim.fn.environ()
+						env.CMAKE_BUILD_PARALLEL_LEVEL = env.CMAKE_BUILD_PARALLEL_LEVEL or "8"
+						task.env = vim.tbl_extend("force", task.env or {}, env)
+
+						local notif_id = nil
+						task:subscribe("on_output", function(_, lines)
+							for _, line in ipairs(lines) do
+								local normalised = line:gsub("\27%[K", "\n"):gsub("\r", "\n")
+								normalised = normalised:sub(0, math.min(128, normalised:len()))
+								for subline in normalised:gmatch("[^\n]+") do
+									local clean = subline:gsub("\27%[[0-9;]*[a-zA-Z]", "")
+									local progress = clean:match("^(%[%s*%d+[/%%]%d*%] .+)$")
+									if progress then
+										notif_id = vim.notify(progress, vim.log.levels.INFO, {
+											title = "cmake-tools.nvim",
+											replace = notif_id,
+											on_close = function()
+												notif_id = nil
+											end,
+										})
+									end
+								end
+							end
+						end)
+					end,
+				},
+			},
+			cmake_dap_configuration = {},
+		},
 	},
 
 	-- git stuff
