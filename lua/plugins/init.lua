@@ -178,6 +178,7 @@ return {
 										notif_id = vim.notify(progress, vim.log.levels.INFO, {
 											title = "cmake-tools.nvim",
 											replace = notif_id,
+											hide_from_history = true,
 											on_close = function()
 												notif_id = nil
 											end,
