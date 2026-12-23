@@ -34,20 +34,28 @@ return {
 	},
 
 	{
-		"nvim-telescope/telescope.nvim",
-		opts = overrides.telescope,
+		"rcarriga/nvim-notify",
+		config = function(_, opts)
+			local notify = require("notify")
+			notify.setup(opts)
+			vim.notify = notify
+		end,
+		lazy = false,
 	},
 
-	-- add telescope-fzf-native
 	{
-		"telescope.nvim",
+		"nvim-telescope/telescope.nvim",
+		opts = overrides.telescope,
 		dependencies = {
-			"nvim-telescope/telescope-fzf-native.nvim",
-			build = "cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release --target install",
-			lazy = false,
-			config = function()
-				require("telescope").load_extension("fzf")
-			end,
+			{
+				"nvim-telescope/telescope-fzf-native.nvim",
+				build = "cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release --target install",
+				lazy = false,
+				config = function()
+					require("telescope").load_extension("fzf")
+				end,
+			},
+			"nvim-lua/plenary.nvim",
 		},
 	},
 
@@ -132,11 +140,6 @@ return {
 	{
 		-- Setup happens in configs/server-settings/clangd.lua
 		"p00f/clangd_extensions.nvim",
-		lazy = true,
-	},
-
-	{
-		"https://github.com/nvim-lua/plenary.nvim",
 		lazy = true,
 	},
 
